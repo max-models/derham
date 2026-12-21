@@ -17,14 +17,14 @@
 \newcommand\opt[1]{\texttt{#1}}
 \title{\textsf{derham}\\[4pt]\large De Rham complexes and FEEC diagrams in LaTeX}
 \author{Max Lindqvist}
-\date{Version 0.3.0 --- 12 October 2026}
+\date{Version 0.4.0 --- 21 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 \pkg{derham} builds de Rham complexes and finite element exterior calculus (FEEC) diagrams from mathematical labels. It uses \pkg{tikz-cd} for layout and provides independent control of spaces, differential operators, and inter-row maps.
 \end{abstract}
 \begin{center}
-\small LPPL 1.3c or later. Version 0.3.0 adds cross-degree row connections, arbitrary positive dimensions for generic and form notation, and local styling. See \texttt{CHANGELOG.md} for the release history.
+\small LPPL 1.3c or later. Version 0.4.0 adds styles for single connections, rows without arrows, and custom labels for the conforming row, and fixes the subscripts of built-in labels. See \texttt{CHANGELOG.md} for the release history.
 \end{center}
 \tableofcontents
 \clearpage
@@ -155,7 +155,7 @@ The \texttt{derhamdiagram} environment works in math mode. Declare named rows an
 \end{derhamdiagram}\]
 Each \verb|\derhamrow| accepts \opt{name}, \opt{kind}, \opt{spaces}, \opt{operators}, and \opt{arrows}. Set \opt{arrows=false} for a row of spaces without horizontal operator arrows, for example an intermediate row reached only by connections. Row kinds include \opt{continuous}, \opt{discrete}, \opt{reference}, \opt{coefficients}, \opt{conforming}, \opt{dual}, and \opt{broken}. Row lists have $n+1$ spaces and $n$ operators.
 
-Each \verb|\derhamconnect| accepts \opt{from}, \opt{to}, \opt{operator}, and optional \opt{degree}, \opt{style}, and \opt{label-style}. The operator is repeated for an all-degree connection. For distinct labels by degree, declare individual connections. Set both \opt{from-degree} and \opt{to-degree} to connect different columns:
+Each \verb|\derhamconnect| accepts \opt{from}, \opt{to}, \opt{operator}, and optional \opt{degree}, \opt{style}, and \opt{label-style}. The default \opt{operator} is $\pi_h$. The operator is repeated for an all-degree connection. For distinct labels by degree, declare individual connections. Set both \opt{from-degree} and \opt{to-degree} to connect different columns:
 \begin{verbatim}
 \[\begin{derhamdiagram}[dimension=2,row-sep=huge]
   \derhamrow[name=A]
@@ -271,7 +271,7 @@ The following labels follow the conforming FEEC projection relation in \href{htt
 \[\derhamcommuting[dimension=3,custom-discrete-spaces={V_h^{0,c},V_h^{1,c},V_h^{2,c},V_h^{3,c}},operators={\operatorname{grad},\operatorname{curl},\operatorname{div}},discrete-operators={\operatorname{grad}_h^c,\operatorname{curl}_h^c,\operatorname{div}_h^c},maps={\Pi_h^{0,c},\Pi_h^{1,c},\Pi_h^{2,c},\Pi_h^{3,c}}]\]
 
 \section{Limits and roadmap}
-Version 0.3 supports any positive dimension in generic and form notation, with built-in vector labels in dimensions 1--3. Named rows may be stacked and connected across degrees. Publication-specific mapped multipatch presets remain future work. No externalization or automatic sizing is provided. A wide diagram may need a smaller \opt{column-sep}, a landscape page, or a paper-specific layout. Adapted source examples are in \path{examples/paper-gallery.tex}.
+Version 0.4 supports any positive dimension in generic and form notation, with built-in vector labels in dimensions 1--3. Named rows may be stacked and connected across degrees. Publication-specific mapped multipatch presets remain future work. No externalization or automatic sizing is provided. With \pkg{babel} languages that make \texttt{>} a shorthand, such as Spanish, arrow tips like \verb|->| in a style option give errors; load \pkg{babel} with \opt{es-noshorthands}. A wide diagram may need a smaller \opt{column-sep}, a landscape page, or a paper-specific layout. Adapted source examples are in \path{examples/paper-gallery.tex}.
 
 The mapped pullback convention follows the naturality of exterior differentiation described in \href{https://www-users.cse.umn.edu/~arnold/feec-cbms/feec.pdf}{Arnold's FEEC notes}. The distinction between conforming and broken spaces, primal and dual sequences, and patchwise versus projected operators follows \href{https://link.springer.com/article/10.1007/s10915-023-02351-x}{Güçlü, Campos Pinto, and Hadjout, Journal of Scientific Computing (2023)}. These sources motivate the examples; users must select operators and spaces for their own setting.
 
