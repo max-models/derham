@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-12-21
 
 - Add per-connection `style` and `label-style` options to `\derhamconnect`, for example dotted, bent, or two-headed arrows and `description` labels.
 - Add the `arrows` row option; `arrows=false` draws a row without horizontal operator arrows.
