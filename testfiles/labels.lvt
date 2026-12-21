@@ -1,0 +1,43 @@
+\input regression-test.tex
+\documentclass{article}
+\usepackage{derham}
+\ExplSyntaxOn
+% Log the generated tikz-cd source and look for underscores that are letters.
+\cs_new_eq:NN \derhamtest_typeset:n \__derham_typeset:n
+\cs_set_protected:Npn \__derham_typeset:n #1
+  {
+    \iow_term:n {#1}
+    \regex_match:nnTF {\cL_} {#1}
+      {\iow_term:n {FAIL:~literal~underscore}}
+      {\iow_term:n {subscripts~ok}}
+    \derhamtest_typeset:n {#1}
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TYPE{built-in subscripts}
+\[\derhamcommuting\]
+\[\derhamcoefficients[dimension=4]\]
+\[\derhamdual[dimension=2]\]
+\[\derhambroken[dimension=2]\]
+\[\begin{derhamdiagram}[dimension=1]
+  \derhamrow[name=a]
+  \derhamrow[name=b]
+  \derhamconnect[from=a,to=b]
+\end{derhamdiagram}\]
+\TYPE{commas and brackets in arrow labels}
+\[\derhamcommuting[dimension=1,operator-0={\langle a,b\rangle},maps={{\pi(a,b)},D[x]}]\]
+\[\derhamdual[dimension=1,dual-operators={{[a,b]}}]\]
+\[\begin{derhamdiagram}[dimension=1]
+  \derhamrow[name=a]
+  \derhamrow[name=b]
+  \derhamconnect[from=a,to=b,operator={I(u,v)},label-style=description]
+\end{derhamdiagram}\]
+\TYPE{vector notation on the reference row}
+\[\derhammapped[dimension=1,notation=vector,spaces=sobolev]\]
+\[\derhammapped[dimension=2,notation=vector]\]
+\[\derhammapped[dimension=3,notation=vector,spaces=sobolev]\]
+\TYPE{custom conforming row}
+\[\derhambroken[dimension=1,conforming-spaces={A,B},conforming-operators={Q}]\]
+\END
+\end{document}

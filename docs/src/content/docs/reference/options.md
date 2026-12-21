@@ -30,8 +30,8 @@ All diagram commands are math objects. Use them in `\[...\]` or another math env
 | `maps` | Comma list with `dimension+1` vertical-map labels. |
 | `space-k`, `discrete-space-k`, `operator-k`, `discrete-operator-k`, `map-k` | Replace a single degree `k`. |
 | `projection=\pi_h` | Base label for automatically indexed projection maps. |
-| `vertical-direction=down|up` | Direction of inter-row arrows. |
-| `map-direction-k=down|up` | Direction override for a single map. |
+| `vertical-direction=down|up` | Direction of inter-row arrows; not used by `\derhammapped` or `\derhambroken`. |
+| `map-direction-k=down|up` | Direction override for a single map of `\derhamcommuting`. |
 | `row-sep`, `column-sep` | `tikz-cd` separation values, for example `large`. |
 | `arrow-style`, `diagram-style`, `font`, `baseline` | Local rendering options. |
 
@@ -44,7 +44,7 @@ An indexed override takes priority over a list, which takes priority over a pres
 | Mapped | `geometry-direction=reference-to-physical|physical-to-reference`, `pullback`, `reference-spaces`, `reference-operators` |
 | Coefficients | `coefficient-spaces`, `coefficient-operators`, `dof` |
 | Dual | `dual-spaces`, `dual-operators`, `duality` |
-| Broken | `broken-spaces`, `broken-operators`, `conforming-projection` |
+| Broken | `conforming-spaces`, `conforming-operators`, `broken-spaces`, `broken-operators`, `conforming-projection` |
 
 ## Compose rows
 
