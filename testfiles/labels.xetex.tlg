@@ -1,0 +1,34 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+built-in subscripts
+LaTeX Font Info:    Trying to load font information for U+msa on input line ....
+LaTeX Font Info:    Trying to load font information for U+msb on input line ....
+V^{0}\arrow [r,"{d^{0}}"]\arrow [d,"{\pi \sb {h}^{0}}"]\&V^{1}\arrow [r,"{d^{1}}"]\arrow [d,"{\pi \sb {h}^{1}}"]\&V^{2}\arrow [r,"{d^{2}}"]\arrow [d,"{\pi \sb {h}^{2}}"]\&V^{3}\arrow [d,"{\pi \sb {h}^{3}}"]\\V\sb {h}^{0}\arrow [r,"{d\sb {h}^{0}}"]\&V\sb {h}^{1}\arrow [r,"{d\sb {h}^{1}}"]\&V\sb {h}^{2}\arrow [r,"{d\sb {h}^{2}}"]\&V\sb {h}^{3}
+subscripts ok
+V\sb {h}^{0}\arrow [r,"{d\sb {h}^{0}}"]\arrow [d,"{\operatorname {DoF}^{0}}"]\&V\sb {h}^{1}\arrow [r,"{d\sb {h}^{1}}"]\arrow [d,"{\operatorname {DoF}^{1}}"]\&V\sb {h}^{2}\arrow [r,"{d\sb {h}^{2}}"]\arrow [d,"{\operatorname {DoF}^{2}}"]\&V\sb {h}^{3}\arrow [r,"{d\sb {h}^{3}}"]\arrow [d,"{\operatorname {DoF}^{3}}"]\&V\sb {h}^{4}\arrow [d,"{\operatorname {DoF}^{4}}"]\\\mathbb {R}^{N\sb {0}}\arrow [r,"{G}"]\&\mathbb {R}^{N\sb {1}}\arrow [r,"{C}"]\&\mathbb {R}^{N\sb {2}}\arrow [r,"{D}"]\&\mathbb {R}^{N\sb {3}}\arrow [r,"{D\sb {3}}"]\&\mathbb {R}^{N\sb {4}}
+subscripts ok
+V\sb {h}^{0}\arrow [r,"{d\sb {h}^{0}}"]\arrow [d,"{M\sb {0}}"]\&V\sb {h}^{1}\arrow [r,"{d\sb {h}^{1}}"]\arrow [d,"{M\sb {1}}"]\&V\sb {h}^{2}\arrow [d,"{M\sb {2}}"]\\(V\sb {h}^{0})^*\&(V\sb {h}^{1})^*\arrow [l,"{\widetilde {d}\sb {h}^{0}}"]\&(V\sb {h}^{2})^*\arrow [l,"{\widetilde {d}\sb {h}^{1}}"]
+subscripts ok
+V\sb {h}^{0,c}\arrow [r,"{d\sb {h}^{0,c}}"]\&V\sb {h}^{1,c}\arrow [r,"{d\sb {h}^{1,c}}"]\&V\sb {h}^{2,c}\\V\sb {h}^{0}\arrow [r,"{d\sb {\mathrm {pw}}^{0}}"]\arrow [u,"{P\sb {h}^{0}}"]\&V\sb {h}^{1}\arrow [r,"{d\sb {\mathrm {pw}}^{1}}"]\arrow [u,"{P\sb {h}^{1}}"]\&V\sb {h}^{2}\arrow [u,"{P\sb {h}^{2}}"]
+subscripts ok
+V^{0}\arrow [r,"{d^{0}}"]\arrow [d,"{\pi \sb {h}}"]\&V^{1}\arrow [d,"{\pi \sb {h}}"]\\V^{0}\arrow [r,"{d^{0}}"]\&V^{1}
+subscripts ok
+commas and brackets in arrow labels
+V^{0}\arrow [r,"{\langle a,b\rangle }"]\arrow [d,"{\pi (a,b)}"]\&V^{1}\arrow [d,"{D[x]}"]\\V\sb {h}^{0}\arrow [r,"{d\sb {h}^{0}}"]\&V\sb {h}^{1}
+subscripts ok
+V\sb {h}^{0}\arrow [r,"{d\sb {h}^{0}}"]\arrow [d,"{M\sb {0}}"]\&V\sb {h}^{1}\arrow [d,"{M\sb {1}}"]\\(V\sb {h}^{0})^*\&(V\sb {h}^{1})^*\arrow [l,"{[a,b]}"]
+subscripts ok
+V^{0}\arrow [r,"{d^{0}}"]\arrow [d,"{I(u,v)}" description]\&V^{1}\arrow [d,"{I(u,v)}" description]\\V^{0}\arrow [r,"{d^{0}}"]\&V^{1}
+subscripts ok
+[1
+]
+vector notation on the reference row
+H^1(\Omega )\arrow [r,"{\frac {\mathrm d}{\mathrm dx}}"]\arrow [d,"{F^*}"]\&L^2(\Omega )\arrow [d,"{F^*}"]\\H^1(\widehat {\Omega })\arrow [r,"{\frac {\mathrm d}{\mathrm d\widehat {x}}}"]\&L^2(\widehat {\Omega })
+subscripts ok
+V^{0}\arrow [r,"{\operatorname {grad}}"]\arrow [d,"{F^*}"]\&V^{1}\arrow [r,"{\operatorname {curl}}"]\arrow [d,"{F^*}"]\&V^{2}\arrow [d,"{F^*}"]\\\widehat {V}^{0}\arrow [r,"{\widehat {\operatorname {grad}}}"]\&\widehat {V}^{1}\arrow [r,"{\widehat {\operatorname {curl}}}"]\&\widehat {V}^{2}
+subscripts ok
+H^1(\Omega )\arrow [r,"{\operatorname {grad}}"]\arrow [d,"{F^*}"]\&H(\operatorname {curl};\Omega )\arrow [r,"{\operatorname {curl}}"]\arrow [d,"{F^*}"]\&H(\operatorname {div};\Omega )\arrow [r,"{\operatorname {div}}"]\arrow [d,"{F^*}"]\&L^2(\Omega )\arrow [d,"{F^*}"]\\H^1(\widehat {\Omega })\arrow [r,"{\widehat {\operatorname {grad}}}"]\&H(\operatorname {curl};\widehat {\Omega })\arrow [r,"{\widehat {\operatorname {curl}}}"]\&H(\operatorname {div};\widehat {\Omega })\arrow [r,"{\widehat {\operatorname {div}}}"]\&L^2(\widehat {\Omega })
+subscripts ok
+custom conforming row
+A\arrow [r,"{Q}"]\&B\\V\sb {h}^{0}\arrow [r,"{d\sb {\mathrm {pw}}^{0}}"]\arrow [u,"{P\sb {h}^{0}}"]\&V\sb {h}^{1}\arrow [u,"{P\sb {h}^{1}}"]
+subscripts ok

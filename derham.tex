@@ -12,6 +12,7 @@
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black}
 \setlength{\parskip}{5pt}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{8em} % long option names cannot be hyphenated
 \newcommand\pkg[1]{\textsf{#1}}
 \newcommand\opt[1]{\texttt{#1}}
 \title{\textsf{derham}\\[4pt]\large De Rham complexes and FEEC diagrams in LaTeX}
@@ -120,7 +121,7 @@ For a map $F:\widehat\Omega\to\Omega$, pullback has the contravariant direction 
 \[\derhammapped[dimension=2,notation=forms,spaces=sobolev]\]
 \end{verbatim}
 \[\derhammapped[dimension=2,notation=forms,spaces=sobolev]\]
-Use \opt{geometry-direction=physical-to-reference} when the geometric map points from $\Omega$ to $\widehat\Omega$. The pullback then points up. Set \opt{pullback} to its actual symbol, for example \verb|pullback=G^*| for $G:\Omega\to\widehat\Omega$. \opt{reference-spaces} and \opt{reference-operators} accept full lists; \opt{maps} and individual \opt{map-\emph{k}} keys replace pullback labels.
+Use \opt{geometry-direction=physical-to-reference} when the geometric map points from $\Omega$ to $\widehat\Omega$. The pullback then points up. Set \opt{pullback} to its actual symbol, for example \verb|pullback=G^*| for $G:\Omega\to\widehat\Omega$. \opt{reference-spaces} and \opt{reference-operators} accept full lists; \opt{maps} and individual \opt{map-\emph{k}} keys replace pullback labels. With \opt{notation=vector}, both rows use vector-calculus labels.
 
 \section{Coefficient spaces}
 The coefficient preset places discrete function spaces above coefficient spaces. Its default coefficient objects are $\mathbb R^{N_k}$, horizontal maps are $G,C,D$ in three dimensions, and vertical maps are labeled $\operatorname{DoF}^k$.
@@ -219,7 +220,7 @@ Use \opt{dual-spaces}, \opt{dual-operators}, \opt{duality}, and \opt{maps} to ad
 \[\derhambroken[dimension=2]\]
 \end{verbatim}
 \[\derhambroken[dimension=2]\]
-Set \opt{broken-spaces}, \opt{broken-operators}, \opt{conforming-projection}, or \opt{maps} for the conventions in your paper. The broken and dual layouts follow the structural distinction between strong and weak sequences discussed by Güçlü, Campos Pinto, and Hadjout; they are intentionally generic rather than copies of a particular published diagram.
+Set \opt{conforming-spaces}, \opt{conforming-operators}, \opt{broken-spaces}, \opt{broken-operators}, \opt{conforming-projection}, or \opt{maps} for the conventions in your paper. The broken and dual layouts follow the structural distinction between strong and weak sequences discussed by Güçlü, Campos Pinto, and Hadjout; they are intentionally generic rather than copies of a particular published diagram.
 
 \section{Configuration reference}
 \verb|\derhamsetup{...}| sets defaults in the current TeX scope. Options on a diagram command take priority and are local to that command.
@@ -235,17 +236,18 @@ Key & Meaning and default \\ \midrule\endhead
 \opt{operators}, \opt{discrete-operators} & Comma lists of $n$ math labels.\\
 \opt{maps} & Comma list of $n+1$ vertical map labels.\\
 \opt{projection} & Base symbol for indexed vertical labels; default $\pi_h$.\\
-\opt{vertical-direction} & \opt{down} or \opt{up}; default \opt{down}.\\
+\opt{vertical-direction} & \opt{down} or \opt{up}; default \opt{down}. Not used by \verb|\derhammapped| (see \opt{geometry-direction}) or \verb|\derhambroken|.\\
 \opt{row-sep}, \opt{column-sep} & \pkg{tikz-cd} separation values; default \opt{large}.\\
 \opt{diagram-style}, \opt{arrow-style} & Scoped \pkg{tikz-cd} diagram and labeled-arrow options.\\
 \opt{font}, \opt{baseline} & Scoped diagram font and baseline settings.\\
 \opt{space-\emph{k}}, \opt{discrete-space-\emph{k}} & Override the degree-$k$ space.\\
 \opt{operator-\emph{k}}, \opt{discrete-operator-\emph{k}} & Override the arrow from degree $k$ to $k+1$.\\
-\opt{map-\emph{k}}, \opt{map-direction-\emph{k}} & Override a vertical map label or its direction.\\
+\opt{map-\emph{k}}, \opt{map-direction-\emph{k}} & Override a vertical map label or its direction. The direction key applies only to \verb|\derhamcommuting|.\\
 \opt{geometry-direction}, \opt{pullback} & Geometric map orientation and pullback label for \verb|\derhammapped|.\\
 \opt{reference-spaces}, \opt{reference-operators} & Full lists for the reference row.\\
 \opt{coefficient-spaces}, \opt{coefficient-operators}, \opt{dof} & Coefficient row and degree-of-freedom labels.\\
 \opt{dual-spaces}, \opt{dual-operators}, \opt{duality} & Algebraic dual row and vertical labels.\\
+\opt{conforming-spaces}, \opt{conforming-operators} & Full lists for the conforming row of \verb|\derhambroken|.\\
 \opt{broken-spaces}, \opt{broken-operators}, \opt{conforming-projection} & Broken row and conforming projection labels.\\
 \bottomrule
 \end{longtable}

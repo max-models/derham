@@ -8,6 +8,8 @@
 \RequirePackage{tikz-cd}
 \ExplSyntaxOn
 
+% Subscripts in labels use \sb because "_" is a letter in expl3 syntax.
+
 \msg_new:nnn {derham}{invalid-dimension}{Dimension~must~be~a~positive~integer;~got~'#1'.}
 \msg_new:nnn {derham}{vector-dimension}{Vector~notation~is~defined~only~for~dimensions~1--3.}
 \msg_new:nnn {derham}{invalid-range}{Degree~range~#1--#2~must~satisfy~0~<=~from~<~to~<=~dimension.}
@@ -87,6 +89,8 @@
 \clist_new:N \l__derham_coefficient_operators_clist
 \clist_new:N \l__derham_dual_spaces_clist
 \clist_new:N \l__derham_dual_operators_clist
+\clist_new:N \l__derham_conforming_spaces_clist
+\clist_new:N \l__derham_conforming_operators_clist
 \clist_new:N \l__derham_broken_spaces_clist
 \clist_new:N \l__derham_broken_operators_clist
 \tl_new:N \l__derham_dof_tl
@@ -96,7 +100,7 @@
 \tl_set:Nn \l__derham_pullback_tl {F^*}
 \tl_set:Nn \l__derham_dof_tl {\operatorname{DoF}}
 \tl_set:Nn \l__derham_duality_tl {M}
-\tl_set:Nn \l__derham_conforming_projection_tl {P_h}
+\tl_set:Nn \l__derham_conforming_projection_tl {P\sb{h}}
 
 \int_set:Nn \l__derham_dimension_int {3}
 \int_set:Nn \l__derham_from_int {0}
@@ -109,7 +113,7 @@
 \tl_clear:N \l__derham_arrow_style_tl
 \tl_clear:N \l__derham_font_tl
 \tl_clear:N \l__derham_baseline_tl
-\tl_set:Nn \l__derham_projection_tl {\pi _h}
+\tl_set:Nn \l__derham_projection_tl {\pi\sb{h}}
 \tl_set:Nn \l__derham_vertical_direction_tl {down}
 
 \keys_define:nn {derham}
@@ -153,6 +157,8 @@
     dof .tl_set:N = \l__derham_dof_tl,
     dual-spaces .clist_set:N = \l__derham_dual_spaces_clist,
     dual-operators .clist_set:N = \l__derham_dual_operators_clist,
+    conforming-spaces .clist_set:N = \l__derham_conforming_spaces_clist,
+    conforming-operators .clist_set:N = \l__derham_conforming_operators_clist,
     broken-spaces .clist_set:N = \l__derham_broken_spaces_clist,
     broken-operators .clist_set:N = \l__derham_broken_operators_clist,
     duality .tl_set:N = \l__derham_duality_tl,
@@ -265,6 +271,8 @@
         \__derham_check_list:Nnn \l__derham_coefficient_operators_clist {coefficient-operators} {\l__derham_dimension_int}
         \__derham_check_list:Nnn \l__derham_dual_spaces_clist {dual-spaces} {\l__derham_dimension_int+1}
         \__derham_check_list:Nnn \l__derham_dual_operators_clist {dual-operators} {\l__derham_dimension_int}
+        \__derham_check_list:Nnn \l__derham_conforming_spaces_clist {conforming-spaces} {\l__derham_dimension_int+1}
+        \__derham_check_list:Nnn \l__derham_conforming_operators_clist {conforming-operators} {\l__derham_dimension_int}
         \__derham_check_list:Nnn \l__derham_broken_spaces_clist {broken-spaces} {\l__derham_dimension_int+1}
         \__derham_check_list:Nnn \l__derham_broken_operators_clist {broken-operators} {\l__derham_dimension_int}
         \__derham_check_indices:Nnn \l__derham_space_override_prop {space} {\l__derham_dimension_int}
@@ -286,7 +294,7 @@
         \prop_get:NnNTF \l__derham_discrete_space_override_prop {#2} #3 {}
           {
             \clist_if_empty:NTF \l__derham_custom_discrete_spaces_clist
-              {\tl_set:Nn #3 {V_h^{#2}}}
+              {\tl_set:Nn #3 {V\sb{h}^{#2}}}
               {\__derham_clist_item:NNn \l__derham_custom_discrete_spaces_clist #3 {#2+1}}
           }
       }
@@ -324,7 +332,7 @@
         \prop_get:NnNTF \l__derham_discrete_operator_override_prop {#2} #3 {}
           {
             \clist_if_empty:NTF \l__derham_discrete_operators_clist
-              {\tl_set:Nn #3 {d_h^{#2}}}
+              {\tl_set:Nn #3 {d\sb{h}^{#2}}}
               {\__derham_clist_item:NNn \l__derham_discrete_operators_clist #3 {#2+1}}
           }
       }
@@ -383,13 +391,20 @@
         {bottom}{\__derham_space:nnN {bottom}{#2} #3}
         {reference}{
           \str_if_eq:VnTF \l__derham_spaces_tl {sobolev}
-            {\tl_set:Nn #3 {H\Lambda^{#2}(\widehat{\Omega})}}
+            {
+              \str_if_eq:VnTF \l__derham_notation_tl {vector}
+                {
+                  \__derham_vector_space:nN {#2} #3
+                  \tl_replace_all:Nnn #3 {\Omega}{\widehat{\Omega}}
+                }
+                {\tl_set:Nn #3 {H\Lambda^{#2}(\widehat{\Omega})}}
+            }
             {\tl_set:Nn #3 {\widehat{V}^{#2}}}
         }
-        {coefficients}{\tl_set:Nn #3 {\mathbb{R}^{N_{#2}}}}
-        {dual}{\tl_set:Nn #3 {(V_h^{#2})^*}}
-        {conforming}{\tl_set:Nn #3 {V_h^{#2,c}}}
-        {broken}{\tl_set:Nn #3 {V_h^{#2}}}
+        {coefficients}{\tl_set:Nn #3 {\mathbb{R}^{N\sb{#2}}}}
+        {dual}{\tl_set:Nn #3 {(V\sb{h}^{#2})^*}}
+        {conforming}{\tl_set:Nn #3 {V\sb{h}^{#2,c}}}
+        {broken}{\tl_set:Nn #3 {V\sb{h}^{#2}}}
       }
       {\tl_set:Nn #3 {V^{#2}}}
   }
@@ -399,15 +414,26 @@
       {
         {top}{\__derham_operator:nnN {top}{#2} #3}
         {bottom}{\__derham_operator:nnN {bottom}{#2} #3}
-        {reference}{\tl_set:Nn #3 {\widehat{d}^{#2}}}
+        {reference}{
+          \str_if_eq:VnTF \l__derham_notation_tl {vector}
+            {
+              \int_compare:nNnTF {\l__derham_dimension_int} = {1}
+                {\tl_set:Nn #3 {\frac{\mathrm d}{\mathrm d\widehat{x}}}}
+                {
+                  \__derham_vector_operator:nN {#2} #3
+                  \tl_set:Nx #3 {\exp_not:N \widehat{\exp_not:V #3}}
+                }
+            }
+            {\tl_set:Nn #3 {\widehat{d}^{#2}}}
+        }
         {coefficients}{
           \int_case:nnF {#2}
             {{0}{\tl_set:Nn #3 {G}}{1}{\tl_set:Nn #3 {C}}{2}{\tl_set:Nn #3 {D}}}
-            {\tl_set:Nn #3 {D_{#2}}}
+            {\tl_set:Nn #3 {D\sb{#2}}}
         }
-        {dual}{\tl_set:Nn #3 {\widetilde{d}_h^{#2}}}
-        {conforming}{\tl_set:Nn #3 {d_h^{#2,c}}}
-        {broken}{\tl_set:Nn #3 {d_{\mathrm{pw}}^{#2}}}
+        {dual}{\tl_set:Nn #3 {\widetilde{d}\sb{h}^{#2}}}
+        {conforming}{\tl_set:Nn #3 {d\sb{h}^{#2,c}}}
+        {broken}{\tl_set:Nn #3 {d\sb{\mathrm{pw}}^{#2}}}
       }
       {\tl_set:Nn #3 {d^{#2}}}
   }
@@ -551,7 +577,7 @@
             \tl_if_empty:NF \l__derham_temp_tl
               {\tl_put_right:Nn \l__derham_body_tl {,}\tl_put_right:NV \l__derham_body_tl \l__derham_temp_tl}
             \tl_put_right:Nn \l__derham_body_tl {,"}
-            \tl_put_right:NV \l__derham_body_tl \l__derham_label_tl
+            \tl_put_right:Nx \l__derham_body_tl {{\exp_not:V \l__derham_label_tl}}
             \tl_put_right:Nn \l__derham_body_tl {"}
             \__derham_connection_field:nnN {#3}{label-style} \l__derham_temp_tl
             \tl_if_empty:NF \l__derham_temp_tl
@@ -578,7 +604,7 @@
                 \tl_if_empty:NF \l__derham_arrow_style_tl
                   {\tl_put_right:Nn \l__derham_body_tl {,}\tl_put_right:NV \l__derham_body_tl \l__derham_arrow_style_tl}
                 \tl_put_right:Nn \l__derham_body_tl {,"}
-                \tl_put_right:NV \l__derham_body_tl \l__derham_label_tl
+                \tl_put_right:Nx \l__derham_body_tl {{\exp_not:V \l__derham_label_tl}}
                 \tl_put_right:Nn \l__derham_body_tl {"]}
               }
           }
@@ -590,7 +616,7 @@
                 \tl_if_empty:NF \l__derham_arrow_style_tl
                   {\tl_put_right:Nn \l__derham_body_tl {,}\tl_put_right:NV \l__derham_body_tl \l__derham_arrow_style_tl}
                 \tl_put_right:Nn \l__derham_body_tl {,"}
-                \tl_put_right:NV \l__derham_body_tl \l__derham_label_tl
+                \tl_put_right:Nx \l__derham_body_tl {{\exp_not:V \l__derham_label_tl}}
                 \tl_put_right:Nn \l__derham_body_tl {"]}
               }
           }
@@ -713,7 +739,7 @@
       {
         \tl_clear:N \l__derham_connect_from_tl
         \tl_clear:N \l__derham_connect_to_tl
-        \tl_set:Nn \l__derham_connect_operator_tl {\pi _h}
+        \tl_set:Nn \l__derham_connect_operator_tl {\pi\sb{h}}
         \int_set:Nn \l__derham_connect_degree_int {-1}
         \int_set:Nn \l__derham_connect_from_degree_int {-1}
         \int_set:Nn \l__derham_connect_to_degree_int {-1}
@@ -789,7 +815,7 @@
               {
                 \str_case:nnF {#1}
                   {
-                    {dual}{\tl_set:Nx #3 {\exp_not:V \l__derham_duality_tl _{#2}}}
+                    {dual}{\tl_set:Nx #3 {\exp_not:V \l__derham_duality_tl \exp_not:N \sb {#2}}}
                     {broken}{\tl_set:Nx #3 {\exp_not:V \l__derham_conforming_projection_tl ^{#2}}}
                   }
                   {\tl_set:Nx #3 {\exp_not:V \l__derham_dof_tl ^{#2}}}
@@ -863,9 +889,7 @@
     \group_begin:\keys_set:nn {derham}{#1}\__derham_validate:\__derham_engine_clear:
     \bool_if:NT \l__derham_valid_bool
       {
-        \clist_clear:N \l__derham_row_spaces_clist
-        \clist_clear:N \l__derham_row_operators_clist
-        \__derham_add_row:nnNN {conforming}{conforming}\l__derham_row_spaces_clist\l__derham_row_operators_clist
+        \__derham_add_row:nnNN {conforming}{conforming}\l__derham_conforming_spaces_clist\l__derham_conforming_operators_clist
         \__derham_add_row:nnNN {broken}{broken}\l__derham_broken_spaces_clist\l__derham_broken_operators_clist
         \int_step_inline:nnnn {\l__derham_from_int}{1}{\l__derham_to_int}
           {

@@ -4,6 +4,10 @@
 
 - Add per-connection `style` and `label-style` options to `\derhamconnect`, for example dotted, bent, or two-headed arrows and `description` labels.
 - Add the `arrows` row option; `arrows=false` draws a row without horizontal operator arrows.
+- Add `conforming-spaces` and `conforming-operators` to relabel the conforming row of `\derhambroken`.
+- Use vector-calculus labels on the reference row of `\derhammapped` with `notation=vector`.
+- Fix built-in subscripts, which were typeset as literal underscores.
+- Fix errors for arrow labels that contain a comma or a bracket.
 
 ## 0.3.0 — 2026-10-12
 
